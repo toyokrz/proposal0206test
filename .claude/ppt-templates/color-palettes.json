@@ -1,0 +1,120 @@
+{
+  "palettes": {
+    "ocean-gradient": {
+      "name": "Ocean Gradient",
+      "description": "信頼性・成長を表現するブルー×グリーン",
+      "primary": "2563EB",
+      "secondary": "10B981",
+      "darkBg": "1E2761",
+      "lightBg": "F9FAFB",
+      "accent": "F59E0B",
+      "white": "FFFFFF",
+      "gray": "6B7280",
+      "darkText": "1F2937",
+      "lightText": "CADCFC"
+    },
+    "midnight-executive": {
+      "name": "Midnight Executive",
+      "description": "高級感・プロフェッショナルな紺×アイスブルー",
+      "primary": "1E2761",
+      "secondary": "CADCFC",
+      "darkBg": "0F172A",
+      "lightBg": "F8FAFC",
+      "accent": "FFFFFF",
+      "white": "FFFFFF",
+      "gray": "64748B",
+      "darkText": "1E293B",
+      "lightText": "E2E8F0"
+    },
+    "forest-moss": {
+      "name": "Forest & Moss",
+      "description": "自然・環境を表現するグリーン系",
+      "primary": "2C5F2D",
+      "secondary": "97BC62",
+      "darkBg": "1B3A1C",
+      "lightBg": "F5F5F5",
+      "accent": "D4A574",
+      "white": "FFFFFF",
+      "gray": "6B7280",
+      "darkText": "1F2937",
+      "lightText": "D1D5DB"
+    },
+    "coral-energy": {
+      "name": "Coral Energy",
+      "description": "活気・エネルギーを表現するコーラル×ゴールド",
+      "primary": "F96167",
+      "secondary": "F9E795",
+      "darkBg": "2F3C7E",
+      "lightBg": "FEF9E7",
+      "accent": "2F3C7E",
+      "white": "FFFFFF",
+      "gray": "6B7280",
+      "darkText": "1F2937",
+      "lightText": "F5F5F5"
+    },
+    "warm-terracotta": {
+      "name": "Warm Terracotta",
+      "description": "温かみ・親しみを表現するテラコッタ",
+      "primary": "B85042",
+      "secondary": "E7E8D1",
+      "darkBg": "6D4C41",
+      "lightBg": "FBF8F4",
+      "accent": "A7BEAE",
+      "white": "FFFFFF",
+      "gray": "8D6E63",
+      "darkText": "3E2723",
+      "lightText": "EFEBE9"
+    },
+    "teal-trust": {
+      "name": "Teal Trust",
+      "description": "信頼・安定を表現するティール系",
+      "primary": "028090",
+      "secondary": "00A896",
+      "darkBg": "114B5F",
+      "lightBg": "F0FDFA",
+      "accent": "02C39A",
+      "white": "FFFFFF",
+      "gray": "5EEAD4",
+      "darkText": "134E4A",
+      "lightText": "CCFBF1"
+    },
+    "sage-calm": {
+      "name": "Sage Calm",
+      "description": "落ち着き・穏やかさを表現するセージ",
+      "primary": "84B59F",
+      "secondary": "69A297",
+      "darkBg": "50808E",
+      "lightBg": "F5F7F6",
+      "accent": "E8D5B7",
+      "white": "FFFFFF",
+      "gray": "6B8E8B",
+      "darkText": "2D4A4F",
+      "lightText": "D5E5E1"
+    },
+    "cherry-bold": {
+      "name": "Cherry Bold",
+      "description": "大胆・インパクトを表現するチェリー",
+      "primary": "990011",
+      "secondary": "FCF6F5",
+      "darkBg": "2F3C7E",
+      "lightBg": "FFFAFA",
+      "accent": "2F3C7E",
+      "white": "FFFFFF",
+      "gray": "6B7280",
+      "darkText": "1F2937",
+      "lightText": "FCF6F5"
+    }
+  },
+  "default": "ocean-gradient",
+  "industryRecommendations": {
+    "IT・テクノロジー": ["ocean-gradient", "teal-trust", "midnight-executive"],
+    "金融・保険": ["midnight-executive", "teal-trust", "ocean-gradient"],
+    "医療・ヘルスケア": ["teal-trust", "sage-calm", "ocean-gradient"],
+    "環境・エネルギー": ["forest-moss", "sage-calm", "teal-trust"],
+    "小売・EC": ["coral-energy", "cherry-bold", "warm-terracotta"],
+    "不動産・建設": ["warm-terracotta", "sage-calm", "midnight-executive"],
+    "教育": ["ocean-gradient", "forest-moss", "sage-calm"],
+    "製造業": ["midnight-executive", "ocean-gradient", "teal-trust"],
+    "飲食・サービス": ["coral-energy", "warm-terracotta", "cherry-bold"]
+  }
+}

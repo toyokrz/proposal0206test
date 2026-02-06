@@ -1,0 +1,63 @@
+#!/bin/bash
+
+# git post-commit hook
+# コミット時に対象ファイルの変更を検知して変更履歴を生成します
+
+set -e
+
+# プロジェクトルートを取得
+PROJECT_DIR="$(git rev-parse --show-toplevel)"
+GENERATE_SCRIPT="$PROJECT_DIR/scripts/generate-changelog.sh"
+
+# generate-changelog.shが存在しない場合はスキップ
+if [ ! -f "$GENERATE_SCRIPT" ]; then
+    exit 0
+fi
+
+# 最新コミットで変更されたファイルを取得
+changed_files=$(git diff-tree --no-commit-id --name-status -r HEAD 2>/dev/null || true)
+
+if [ -z "$changed_files" ]; then
+    exit 0
+fi
+
+# 対象ファイルパターン
+TARGET_PATTERNS=(
+    ".claude/agents/"
+    ".claude/skills/"
+    ".claude/settings.json"
+    "CLAUDE.md"
+)
+
+# 各変更ファイルを処理
+echo "$changed_files" | while read -r status file; do
+    # 対象ファイルかどうかを判定
+    is_target=false
+    for pattern in "${TARGET_PATTERNS[@]}"; do
+        case "$file" in
+            ${pattern}*)
+                is_target=true
+                break
+                ;;
+        esac
+    done
+
+    if [ "$is_target" = false ]; then
+        continue
+    fi
+
+    # 操作を判定
+    operation=""
+    case "$status" in
+        A) operation="add" ;;
+        M) operation="modify" ;;
+        D) operation="delete" ;;
+        *) continue ;;
+    esac
+
+    # 変更履歴を生成
+    "$GENERATE_SCRIPT" "$file" "$operation" || true
+done
+
+# 生成されたログファイルを自動的にステージングしない（次回コミットに含める）
+# ユーザーが明示的にgit addする必要がある

@@ -1,0 +1,134 @@
+{
+  "model": "opus",
+  "teammateMode": "auto",
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/changelog-generator.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "notion-workspace-plugin@notion-plugin-marketplace": true
+  },
+  "skills": {
+    "prep": {
+      "description": "商談準備オーケストレーター。リード獲得から初回商談準備まで、要件整理→リサーチ→戦略立案を一括実行。発注ナビ/アイミツの当選情報やヒアリングメモを入力すると、商談戦略と初回商談レジュメを自動生成。",
+      "file": "skills/prep/SKILL.md"
+    },
+    "requirements": {
+      "description": "要件整理エージェント。顧客情報を構造化してプロジェクト要件を明確化。リード情報やヒアリングメモから顧客の課題・要望・予算・スケジュールを抽出。",
+      "file": "skills/requirements/SKILL.md"
+    },
+    "research": {
+      "description": "リサーチエージェント。WebSearchとWebFetchで市場・競合・事例情報を収集。顧客業界の動向、競合他社の強み弱み、類似案件の成功/失敗事例を調査。",
+      "file": "skills/research/SKILL.md"
+    },
+    "strategy": {
+      "description": "戦略立案エージェント。商談の勝ち筋を策定。契約形態・価格戦略・継続契約設計・ヒアリング項目を網羅した商談戦略を作成。",
+      "file": "skills/strategy/SKILL.md"
+    },
+    "post-meeting": {
+      "description": "商談後オーケストレーター。文字起こしから提案資料作成まで、議事録要約→フロー図→機能一覧→プロトタイプ→解決策→提案書を一括実行。",
+      "file": "skills/post-meeting/SKILL.md"
+    },
+    "minutes": {
+      "description": "議事録要約エージェント。TLDV/NotionAIの文字起こしから商談内容を構造化・要約。顧客に送付可能な議事録サマリーを生成。",
+      "file": "skills/minutes/SKILL.md"
+    },
+    "additional-research": {
+      "description": "追加リサーチエージェント。商談で出た顧客の質問に回答。WebSearchとWebFetchで技術的な質問や市場調査を実施。",
+      "file": "skills/additional-research/SKILL.md"
+    },
+    "flow-diagram": {
+      "description": "業務フロー図作成エージェント。Mermaidでスイムレーン形式のAs-Is/To-Beフローを作成。現状業務と提案後の業務改善を可視化。",
+      "file": "skills/flow-diagram/SKILL.md"
+    },
+    "features": {
+      "description": "機能一覧作成エージェント。業務フローから必要な機能を抽出し、MVP/将来機能に分類。依存関係図と工数概算を含む機能一覧を生成。",
+      "file": "skills/features/SKILL.md"
+    },
+    "prototype": {
+      "description": "営業プロトタイプ生成エージェント。ASCIIアート形式のワイヤーフレームと画面遷移図を作成。営業段階での視覚的なコミュニケーション用。",
+      "file": "skills/prototype/SKILL.md"
+    },
+    "solution": {
+      "description": "解決策策定エージェント。提案の骨子を作成。ROI分析、提案ストーリー、実装アプローチを統合した解決策フレームワークを生成。",
+      "file": "skills/solution/SKILL.md"
+    },
+    "proposal": {
+      "description": "提案資料作成エージェント。顧客向け提案書を作成。シンプル版/標準版/詳細版から選択可能。商談後レポートの成果物を統合した提案ドキュメントを生成。",
+      "file": "skills/proposal/SKILL.md"
+    },
+    "gemini-ppt": {
+      "description": "高品質PPTスライド作成。Claude公式Document Skills + Gemini画像生成でプロフェッショナルなプレゼンテーションを作成。",
+      "file": "skills/gemini-ppt/SKILL.md"
+    },
+    "ppt": {
+      "description": "標準PPTスライド作成。Claude公式Document Skillsで迅速なプレゼンテーション作成。",
+      "file": "skills/ppt/SKILL.md"
+    },
+    "document-ppt": {
+      "description": "高品質レイアウトPPTスライド生成。document-skills:pptx（PptxGenJS）でプロフェッショナルなレイアウトのプレゼンテーションを作成。",
+      "file": "skills/document-ppt/SKILL.md"
+    },
+    "overview": {
+      "description": "プロジェクト概要管理。営業/プロジェクトフェーズのoverview作成・更新。requirements/strategyの結果から案件概要ファイルを自動生成。",
+      "file": "skills/overview/SKILL.md"
+    },
+    "changelog": {
+      "description": "変更履歴生成。git履歴から意味のあるchangelogを作成。Agent/Skill/設定ファイルの変更を自動記録し、変更点を日本語で解説。",
+      "file": "skills/changelog/SKILL.md"
+    },
+    "diff-log": {
+      "description": "要件差分ログエージェント - prep出力との要件変更を追跡",
+      "file": "skills/diff-log/SKILL.md"
+    },
+    "decompose-terms": {
+      "description": "用語分解エージェント - 曖昧な用語を目的別に分解",
+      "file": "skills/decompose-terms/SKILL.md"
+    },
+    "validate-competitor": {
+      "description": "他社見積もり検証エージェント - 他社見積もりの妥当性を検証",
+      "file": "skills/validate-competitor/SKILL.md"
+    },
+    "product-manager": {
+      "description": "プロダクトマネージャー視点でのタスク分解・計画立案スキル。プロダクト開発、新サービス立ち上げ、機能追加・改修、要件定義、基本設計などで使用。Discovery→Design→Delivery→Measureのフェーズ構造でMVP思考のタスク分解を支援。「タスクを分解したい」「開発計画を立てたい」「要件定義をしたい」「基本設計をしたい」「機能を整理したい」などの依頼時に使用。",
+      "file": "skills/product-manager/SKILL.md"
+    },
+    "sheet": {
+      "description": "スプレッドシートとプロジェクト情報を双方向同期。概要、機能一覧、画面一覧、技術構成、アカウント情報を管理。",
+      "file": "skills/sheet/SKILL.md"
+    },
+    "ms-office-suite": {
+      "description": "Microsoft Office形式（Word/Excel/PowerPoint/PDF）のドキュメント作成・編集。Anthropic公式Document Skillsを使用。提案書のWord/PDF出力、見積書のExcel出力、プレゼンテーションのPPTX作成が可能。",
+      "file": "skills/ms-office-suite/SKILL.md"
+    },
+    "change-detector": {
+      "description": "変更検出スキル - 議事録分析結果と機能一覧を突合し、変更箇所を特定。合意済み機能の変更警告、スコープクリープ検知を実施。",
+      "file": "skills/change-detector/SKILL.md"
+    },
+    "confirmation-list": {
+      "description": "顧客確認事項リスト作成スキル - 機能一覧の変更内容から顧客に確認すべき事項を整理・リスト化。合意が必要な機能変更、追加費用検討が必要な機能、顧客への質問事項を分類。",
+      "file": "skills/confirmation-list/SKILL.md"
+    },
+    "scope-creep-detector": {
+      "description": "スコープクリープ検知スキル - 見積もりベースラインと現在の機能一覧を比較し、追加費用が必要な機能追加を検知。追加機能、仕様変更、除外機能を分類し、追加費用交渉が必要な項目を特定・警告。",
+      "file": "skills/scope-creep-detector/SKILL.md"
+    },
+    "talk-scripts": {
+      "description": "トークスクリプト・切り返しDB管理。商談データから効果的なトークパターンを抽出し、チーム共有可能なナレッジベースを構築。「トークスクリプトを抽出して」「切り返しパターンを検索して」「成功事例を追加して」「/post-meeting後にトークも記録」などの依頼時に使用。",
+      "file": "skills/talk-scripts/SKILL.md"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+# Gemini Image Generation dependencies
+google-genai>=1.0.0
+
+# PPTX Generation dependencies
+python-pptx>=0.6.21
+
+# Optional: for local development
+# google-cloud-aiplatform>=1.40.0
